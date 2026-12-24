@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Result screen. The middle is left empty: the battle canvas draws the scanner and the ship there. -->
+<HBox alignment="CENTER" prefHeight="640.0" prefWidth="960.0" spacing="20.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.GameOverController">
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+    </padding>
+    <children>
+        <!-- Left: numbers -->
+        <VBox alignment="CENTER_LEFT" prefWidth="260.0" spacing="12.0" styleClass="sfx-panel">
+            <children>
+                <Label fx:id="titleLabel" styleClass="sfx-title" text="MISSION FAILED" wrapText="true" />
+                <Label styleClass="sfx-subtitle" text="SCORE" />
+                <Label fx:id="scoreValueLabel" styleClass="sfx-value" text="0" />
+                <Label styleClass="sfx-subtitle" text="STAGE REACHED" />
+                <Label fx:id="levelValueLabel" styleClass="sfx-value" text="1" />
+                <Label styleClass="sfx-subtitle" text="ENEMIES DESTROYED" />
+                <Label fx:id="killsValueLabel" styleClass="sfx-value" text="0" />
+                <Label styleClass="sfx-subtitle" text="FLIGHT TIME" />
+                <Label fx:id="timeValueLabel" styleClass="sfx-value" text="00:00" />
+            </children>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS" mouseTransparent="true" />
+
+        <!-- Right: name + buttons -->
+        <VBox alignment="CENTER" prefWidth="260.0" spacing="12.0" styleClass="sfx-panel">
+            <children>
+                <Label fx:id="shipLabel" styleClass="sfx-subtitle" text="STANDARD FIGHTER" wrapText="true" />
+                <Label styleClass="sfx-label" text="PILOT NAME (leaderboard)" />
+                <TextField fx:id="nameField" promptText="PILOT" text="PILOT" />
+                <Label fx:id="recordLabel" styleClass="sfx-hint" text="" wrapText="true" />
+                <Button fx:id="retryBtn" maxWidth="Infinity" onAction="#onRetry" prefHeight="42.0" styleClass="sfx-button" text="&gt; TRY AGAIN" />
+                <Button fx:id="menuBtn" maxWidth="Infinity" onAction="#onMainMenu" prefHeight="42.0" styleClass="sfx-button, sfx-button-danger" text="&gt; MAIN MENU" />
+            </children>
+        </VBox>
+    </children>
+</HBox>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane" prefHeight="640.0" prefWidth="960.0"
+            style="-fx-background-color: rgba(7, 11, 24, 0.88);"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.ShipSelectController">
+    <children>
+        <VBox alignment="CENTER" spacing="14.0"
+              AnchorPane.bottomAnchor="18.0"
+              AnchorPane.leftAnchor="24.0"
+              AnchorPane.rightAnchor="24.0"
+              AnchorPane.topAnchor="18.0">
+            <padding>
+                <Insets bottom="12.0" left="20.0" right="20.0" top="12.0"/>
+            </padding>
+            <children>
+                <!-- Title -->
+                <Label fx:id="titleLabel" text="SELECT YOUR FIGHTER"
+                       style="-fx-text-fill: #7FD1FF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 30px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(56, 168, 255, 0.75), 12, 0.35, 0, 0);"/>
+
+                <!-- Tabs to switch between the three ships -->
+                <HBox fx:id="tabsBox" alignment="CENTER" spacing="14.0">
+                    <children>
+                        <Button fx:id="laserBtn" mnemonicParsing="false" onAction="#onSelectLaser"
+                                prefHeight="38.0" prefWidth="245.0" text="LASER INTERCEPTOR"
+                                style="-fx-font-family: 'Courier New', monospace; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                        <Button fx:id="artilleryBtn" mnemonicParsing="false" onAction="#onSelectArtillery"
+                                prefHeight="38.0" prefWidth="245.0" text="ARTILLERY GUNSHIP"
+                                style="-fx-font-family: 'Courier New', monospace; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                        <Button fx:id="standardBtn" mnemonicParsing="false" onAction="#onSelectStandard"
+                                prefHeight="38.0" prefWidth="245.0" text="STANDARD FIGHTER"
+                                style="-fx-font-family: 'Courier New', monospace; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                    </children>
+                </HBox>
+
+                <!-- Body: big blue preview box on the left, stat rows and briefing on the right -->
+                <HBox alignment="CENTER" spacing="14.0" prefHeight="355.0" prefWidth="860.0">
+                    <children>
+                        <!-- Left: preview box for the ship picture -->
+                        <StackPane fx:id="previewBox" prefHeight="355.0" prefWidth="360.0"
+                                   style="-fx-background-color: linear-gradient(to bottom, #0E2B5C, #081836); -fx-border-color: #45A8FF; -fx-border-width: 2.5;">
+                            <children>
+                                <VBox alignment="CENTER" spacing="8.0">
+                                    <children>
+                                        <Label fx:id="shipTagLabel" text="[ BAY 01 // HANGAR VIEW ]"
+                                               style="-fx-text-fill: #7CC8FF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                        <ImageView fx:id="shipImageView" fitHeight="170.0" fitWidth="170.0"
+                                                   preserveRatio="true" smooth="false"/>
+                                        <Label fx:id="previewFallbackLabel" text="[ PIXEL RIG ONLINE ]"
+       										   style="-fx-text-fill: #B8E2FF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="shipNameLabel" text="STANDARD FIGHTER"
+                                               style="-fx-text-fill: #FFFFFF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </StackPane>
+
+                        <!-- Right: HP / ATK / SPEED / FIRE RATE rows + briefing box -->
+                        <VBox spacing="8.0" prefHeight="355.0" prefWidth="486.0">
+                            <children>
+                                <!-- HP row -->
+                                <HBox alignment="CENTER_LEFT" prefHeight="44.0"
+                                      style="-fx-background-color: rgba(16, 48, 96, 0.78); -fx-border-color: #4AAEFF; -fx-border-width: 1.5; -fx-padding: 0 14 0 14;">
+                                    <children>
+                                        <Label text="HP"
+                                               style="-fx-text-fill: #8ED2FF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="hpValueLabel" text="400"
+                                               style="-fx-text-fill: #FFFFFF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                    </children>
+                                </HBox>
+
+                                <!-- ATK row -->
+                                <HBox alignment="CENTER_LEFT" prefHeight="44.0"
+                                      style="-fx-background-color: rgba(16, 48, 96, 0.78); -fx-border-color: #4AAEFF; -fx-border-width: 1.5; -fx-padding: 0 14 0 14;">
+                                    <children>
+                                        <Label text="ATK"
+                                               style="-fx-text-fill: #8ED2FF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="atkValueLabel" text="20"
+                                               style="-fx-text-fill: #FFFFFF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                    </children>
+                                </HBox>
+
+                                <!-- SPEED row (tier text) -->
+                                <HBox alignment="CENTER_LEFT" prefHeight="44.0"
+                                      style="-fx-background-color: rgba(16, 48, 96, 0.78); -fx-border-color: #4AAEFF; -fx-border-width: 1.5; -fx-padding: 0 14 0 14;">
+                                    <children>
+                                        <Label text="SPEED"
+                                               style="-fx-text-fill: #8ED2FF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="speedTierLabel" text="NORMAL"
+                                               style="-fx-text-fill: #7CFFBE; -fx-font-family: 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                    </children>
+                                </HBox>
+
+                                <!-- FIRE RATE row -->
+                                <HBox alignment="CENTER_LEFT" prefHeight="44.0"
+                                      style="-fx-background-color: rgba(16, 48, 96, 0.78); -fx-border-color: #4AAEFF; -fx-border-width: 1.5; -fx-padding: 0 14 0 14;">
+                                    <children>
+                                        <Label text="FIRE RATE"
+                                               style="-fx-text-fill: #8ED2FF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="rateTierLabel" text="MEDIUM"
+                                               style="-fx-text-fill: #FFD479; -fx-font-family: 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                    </children>
+                                </HBox>
+
+                                <!-- Last box: short funny briefing of the ship -->
+                                <VBox alignment="TOP_LEFT" spacing="6.0" VBox.vgrow="ALWAYS"
+                                      style="-fx-background-color: rgba(11, 28, 62, 0.86); -fx-border-color: #56B6FF; -fx-border-width: 2; -fx-padding: 12 14 12 14;">
+                                    <children>
+                                        <Label text="INTEL / BRIEFING"
+                                               style="-fx-text-fill: #7FD1FF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="humorDescLabel" wrapText="true"
+                                               text="Just a regular space fighter. Nothing fancy, no laser beams, no drama—point it forward and pray your aim is better than the enemy's."
+                                               style="-fx-text-fill: #E8F3FF; -fx-font-family: 'Courier New', monospace; -fx-font-size: 13px; -fx-line-spacing: 3;"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <!-- Start and back buttons -->
+                <VBox alignment="CENTER" spacing="8.0">
+                    <children>
+                        <Button fx:id="startBtn" mnemonicParsing="false" onAction="#onStartMission"
+                                prefHeight="42.0" prefWidth="210.0" text="START MISSION"
+                                style="-fx-background-color: #2B6AFF; -fx-text-fill: white; -fx-border-color: #9ED3FF; -fx-border-width: 2; -fx-font-family: 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                        <Button fx:id="backBtn" mnemonicParsing="false" onAction="#onBackToMenu"
+                                prefHeight="34.0" prefWidth="190.0" text="BACK TO MENU"
+                                style="-fx-background-color: #131E36; -fx-text-fill: #BDD2F5; -fx-border-color: #3D5685; -fx-border-width: 1.5; -fx-font-family: 'Courier New', monospace; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- How to play: a row of tab buttons and an empty page holder. RulesController builds the pages
+     (keys, ships, enemies, pickups, stages) with animated sprites, so they match the real game art. -->
+<StackPane prefHeight="640.0" prefWidth="960.0" styleClass="sfx-overlay"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ui.RulesController">
+    <children>
+        <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="900.0" spacing="10.0" styleClass="sfx-panel">
+            <children>
+                <Label styleClass="sfx-title" text="HOW TO PLAY" />
+                <HBox alignment="CENTER" spacing="8.0">
+                    <children>
+                        <Button fx:id="tabControls" onAction="#onTabControls" prefHeight="34.0" prefWidth="140.0" styleClass="sfx-button" text="CONTROLS" />
+                        <Button fx:id="tabShips" onAction="#onTabShips" prefHeight="34.0" prefWidth="140.0" styleClass="sfx-button" text="SHIPS" />
+                        <Button fx:id="tabEnemies" onAction="#onTabEnemies" prefHeight="34.0" prefWidth="140.0" styleClass="sfx-button" text="ENEMIES" />
+                        <Button fx:id="tabItems" onAction="#onTabItems" prefHeight="34.0" prefWidth="140.0" styleClass="sfx-button" text="ITEMS" />
+                        <Button fx:id="tabStages" onAction="#onTabStages" prefHeight="34.0" prefWidth="140.0" styleClass="sfx-button" text="STAGES" />
+                    </children>
+                </HBox>
+                <StackPane fx:id="pageHolder" minHeight="400.0" prefHeight="400.0" />
+                <Button maxWidth="240.0" onAction="#onBack" prefHeight="38.0" prefWidth="240.0" styleClass="sfx-button" text="BACK" />
+            </children>
+        </VBox>
+    </children>
+</StackPane>

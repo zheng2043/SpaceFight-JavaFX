@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Pause menu (Esc): Resume / Save / Settings / Quit, with sub panels for save slots and quit options. -->
+<StackPane prefHeight="640.0" prefWidth="960.0" styleClass="sfx-overlay"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ui.PauseController">
+    <children>
+        <!-- Main pause panel -->
+        <VBox fx:id="mainPanel" alignment="CENTER" maxHeight="-Infinity" maxWidth="340.0" spacing="12.0" styleClass="sfx-panel">
+            <children>
+                <Label styleClass="sfx-title" text="PAUSED" />
+                <Button fx:id="resumeBtn" maxWidth="Infinity" onAction="#onResume" prefHeight="42.0" styleClass="sfx-button" text="&gt; RESUME" />
+                <Button fx:id="saveBtn" maxWidth="Infinity" onAction="#onOpenSave" prefHeight="42.0" styleClass="sfx-button" text="&gt; SAVE" />
+                <Button fx:id="settingsBtn" maxWidth="Infinity" onAction="#onOpenSettings" prefHeight="42.0" styleClass="sfx-button" text="&gt; SETTINGS" />
+                <Button fx:id="quitBtn" maxWidth="Infinity" onAction="#onOpenQuit" prefHeight="42.0" styleClass="sfx-button, sfx-button-danger" text="&gt; QUIT" />
+                <Label fx:id="messageLabel" styleClass="sfx-hint" text="" wrapText="true" />
+            </children>
+        </VBox>
+
+        <!-- Save slot panel -->
+        <VBox fx:id="savePanel" alignment="CENTER" managed="false" maxHeight="-Infinity" maxWidth="520.0" spacing="12.0" styleClass="sfx-panel" visible="false">
+            <children>
+                <Label styleClass="sfx-title" text="SAVE GAME" />
+                <Label styleClass="sfx-subtitle" text="Pick an empty slot or overwrite an existing one" />
+                <Button fx:id="slot0Btn" maxWidth="Infinity" onAction="#onSaveSlot0" prefHeight="42.0" styleClass="sfx-button" text="SLOT 1" />
+                <Button fx:id="slot1Btn" maxWidth="Infinity" onAction="#onSaveSlot1" prefHeight="42.0" styleClass="sfx-button" text="SLOT 2" />
+                <Button fx:id="slot2Btn" maxWidth="Infinity" onAction="#onSaveSlot2" prefHeight="42.0" styleClass="sfx-button" text="SLOT 3" />
+                <Button maxWidth="Infinity" onAction="#onBackToPause" prefHeight="36.0" styleClass="sfx-button" text="BACK" />
+            </children>
+        </VBox>
+
+        <!-- Quit panel -->
+        <VBox fx:id="quitPanel" alignment="CENTER" managed="false" maxHeight="-Infinity" maxWidth="340.0" spacing="12.0" styleClass="sfx-panel" visible="false">
+            <children>
+                <Label styleClass="sfx-title" text="QUIT?" />
+                <Label styleClass="sfx-subtitle" text="Unsaved progress will be lost" />
+                <Button maxWidth="Infinity" onAction="#onQuitToMenu" prefHeight="42.0" styleClass="sfx-button" text="BACK TO MAIN MENU" />
+                <Button maxWidth="Infinity" onAction="#onExitApp" prefHeight="42.0" styleClass="sfx-button, sfx-button-danger" text="EXIT GAME" />
+                <Button maxWidth="Infinity" onAction="#onBackToPause" prefHeight="36.0" styleClass="sfx-button" text="CANCEL" />
+            </children>
+        </VBox>
+    </children>
+</StackPane>

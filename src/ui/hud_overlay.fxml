@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- In-game HUD. It sits on top of the battle canvas and never takes mouse input. -->
+<BorderPane fx:id="hudRoot" mouseTransparent="true" prefHeight="640.0" prefWidth="960.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.HudController">
+
+    <!-- ===== TOP BAR ===== -->
+    <top>
+        <HBox fx:id="topBar" alignment="CENTER_LEFT" prefHeight="48.0" spacing="12.0"
+              style="-fx-background-color: rgba(8, 12, 30, 0.72); -fx-border-color: #2c3a7a; -fx-border-width: 0 0 2 0;">
+            <padding>
+                <Insets left="14.0" right="14.0" />
+            </padding>
+            <children>
+                <!-- Left area: normal stats OR boss health bar (never both) -->
+                <StackPane alignment="CENTER_LEFT">
+                    <children>
+                        <HBox fx:id="statsBox" alignment="CENTER_LEFT" spacing="14.0">
+                            <children>
+                                <StackPane fx:id="hpBox" prefWidth="190.0">
+                                    <children>
+                                        <ProgressBar fx:id="hpBar" maxWidth="Infinity" prefHeight="22.0" progress="1.0"
+                                                     style="-fx-accent: #ff4d6d;" />
+                                        <Label fx:id="hpLabel" text="400/400"
+                                               style="-fx-text-fill: white; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                                    </children>
+                                </StackPane>
+                                <Label fx:id="atkLabel" text="ATK 20"
+                                       style="-fx-text-fill: #ffd479; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                                <Label fx:id="defLabel" text="DEF 0"
+                                       style="-fx-text-fill: #b9a8ff; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                            </children>
+                        </HBox>
+                        <HBox fx:id="bossBox" alignment="CENTER_LEFT" spacing="10.0" visible="false">
+                            <children>
+                                <Label text="BOSS"
+                                       style="-fx-text-fill: #ff9aa8; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold;" />
+                                <StackPane prefWidth="560.0">
+                                    <children>
+                                        <ProgressBar fx:id="bossBar" maxWidth="Infinity" prefHeight="26.0" progress="1.0"
+                                                     style="-fx-accent: #c04bff;" />
+                                        <Label fx:id="bossHpLabel" text="2500/2500"
+                                               style="-fx-text-fill: white; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                                    </children>
+                                </StackPane>
+                            </children>
+                        </HBox>
+                    </children>
+                </StackPane>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <!-- Right area: always visible -->
+                <!-- Player 2 health bar (only visible in local co-op) -->
+                <StackPane fx:id="p2HpBox" managed="false" prefWidth="170.0" visible="false">
+                    <children>
+                        <ProgressBar fx:id="hpBarP2" maxWidth="Infinity" prefHeight="22.0" progress="1.0"
+                                     style="-fx-accent: #ffb347;" />
+                        <Label fx:id="hpLabelP2" text="P2 400/400"
+                               style="-fx-text-fill: white; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                    </children>
+                </StackPane>
+                <VBox alignment="CENTER_RIGHT" spacing="2.0">
+                    <children>
+                        <Label fx:id="scoreLabel" text="SCORE 0"
+                               style="-fx-text-fill: white; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 16px; -fx-font-weight: bold;" />
+                        <Label fx:id="levelLabel" text="STAGE 1"
+                               style="-fx-text-fill: #98abff; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- ===== BOTTOM BAR ===== -->
+    <bottom>
+        <HBox fx:id="bottomBar" alignment="CENTER_LEFT" prefHeight="44.0" spacing="14.0"
+              style="-fx-background-color: rgba(8, 12, 30, 0.72); -fx-border-color: #2c3a7a; -fx-border-width: 2 0 0 0;">
+            <padding>
+                <Insets left="14.0" right="14.0" />
+            </padding>
+            <children>
+                <!-- Only visible during boss fights: the player HP moves down here -->
+                <StackPane fx:id="hpBoxBottom" prefWidth="210.0" visible="false" managed="false">
+                    <children>
+                        <ProgressBar fx:id="hpBarBottom" maxWidth="Infinity" prefHeight="20.0" progress="1.0"
+                                     style="-fx-accent: #ff4d6d;" />
+                        <Label fx:id="hpLabelBottom" text="400/400"
+                               style="-fx-text-fill: white; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                    </children>
+                </StackPane>
+
+                <Label fx:id="manaTitle" text="MANA"
+                       style="-fx-text-fill: #8ed2ff; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                <StackPane fx:id="manaBox" prefWidth="130.0">
+                    <children>
+                        <ProgressBar fx:id="manaBar" maxWidth="Infinity" prefHeight="18.0" progress="1.0"
+                                     style="-fx-accent: #3b82f6;" />
+                        <Label fx:id="manaLabel" text="3/3"
+                               style="-fx-text-fill: white; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                    </children>
+                </StackPane>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <!-- Three skill slots -->
+                <StackPane fx:id="skillSlot0" prefHeight="32.0" prefWidth="170.0"
+                           style="-fx-background-color: rgba(20, 30, 70, 0.8); -fx-border-color: #4a5cc8; -fx-border-width: 1.5;">
+                    <children>
+                        <Label fx:id="skillLabel0" text="[1] EMPTY"
+                               style="-fx-text-fill: #9aa7d8; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                    </children>
+                </StackPane>
+                <StackPane fx:id="skillSlot1" prefHeight="32.0" prefWidth="170.0"
+                           style="-fx-background-color: rgba(20, 30, 70, 0.8); -fx-border-color: #4a5cc8; -fx-border-width: 1.5;">
+                    <children>
+                        <Label fx:id="skillLabel1" text="[2] EMPTY"
+                               style="-fx-text-fill: #9aa7d8; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                    </children>
+                </StackPane>
+                <StackPane fx:id="skillSlot2" prefHeight="32.0" prefWidth="170.0"
+                           style="-fx-background-color: rgba(20, 30, 70, 0.8); -fx-border-color: #4a5cc8; -fx-border-width: 1.5;">
+                    <children>
+                        <Label fx:id="skillLabel2" text="[3] EMPTY"
+                               style="-fx-text-fill: #9aa7d8; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                    </children>
+                </StackPane>
+                <!-- Player 2: mana and skill slots (only visible in local co-op) -->
+                <StackPane fx:id="p2Slot0" managed="false" prefHeight="32.0" prefWidth="108.0" visible="false"
+                           style="-fx-background-color: rgba(60, 20, 60, 0.8); -fx-border-color: #c86bc8; -fx-border-width: 1.5;">
+                    <children>
+                        <Label fx:id="p2SkillLabel0" text="[,] EMPTY"
+                               style="-fx-text-fill: #d8a7d8; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 10px; -fx-font-weight: bold;" />
+                    </children>
+                </StackPane>
+                <StackPane fx:id="p2Slot1" managed="false" prefHeight="32.0" prefWidth="108.0" visible="false"
+                           style="-fx-background-color: rgba(60, 20, 60, 0.8); -fx-border-color: #c86bc8; -fx-border-width: 1.5;">
+                    <children>
+                        <Label fx:id="p2SkillLabel1" text="[.] EMPTY"
+                               style="-fx-text-fill: #d8a7d8; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 10px; -fx-font-weight: bold;" />
+                    </children>
+                </StackPane>
+                <StackPane fx:id="p2Slot2" managed="false" prefHeight="32.0" prefWidth="108.0" visible="false"
+                           style="-fx-background-color: rgba(60, 20, 60, 0.8); -fx-border-color: #c86bc8; -fx-border-width: 1.5;">
+                    <children>
+                        <Label fx:id="p2SkillLabel2" text="[/] EMPTY"
+                               style="-fx-text-fill: #d8a7d8; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 10px; -fx-font-weight: bold;" />
+                    </children>
+                </StackPane>
+                <StackPane fx:id="p2ManaBox" managed="false" prefWidth="100.0" visible="false">
+                    <children>
+                        <ProgressBar fx:id="manaBarP2" maxWidth="Infinity" prefHeight="18.0" progress="1.0"
+                                     style="-fx-accent: #c86bc8;" />
+                        <Label fx:id="manaLabelP2" text="P2 3/3"
+                               style="-fx-text-fill: white; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                    </children>
+                </StackPane>
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>

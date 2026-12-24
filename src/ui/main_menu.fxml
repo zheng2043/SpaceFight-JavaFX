@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="640.0" prefWidth="960.0" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.MainMenuController">
+
+    <top>
+        <VBox alignment="CENTER" spacing="6.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="14.0" left="20.0" right="20.0" top="46.0" />
+            </padding>
+            <Label fx:id="titleLabel" style="-fx-text-fill: #eef2ff; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 48px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, #4b5eff, 12, 0.45, 0, 0);" text="SPACEFX" />
+            <Label fx:id="subtitleLabel" prefHeight="16.0" prefWidth="210.0" style="-fx-text-fill: #98abff; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 13px; -fx-font-weight: bold;" text="[ 2.5D SCI-FI PIXEL SHOOTER ]">
+            <VBox.margin>
+               <Insets left="10.0" top="15.0" />
+            </VBox.margin></Label>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" maxWidth="330.0" spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="0.0" />
+            </padding>
+
+            <Button fx:id="continueButton" maxWidth="Infinity" onAction="#onContinueClicked" prefHeight="44.0" style="-fx-background-color: rgba(40,53,107,0.88); -fx-text-fill: #ffffff; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 2; -fx-border-color: #6b82ff; -fx-border-width: 2; -fx-border-radius: 2; -fx-cursor: hand;" text="&gt; CONTINUE" />
+
+            <Button fx:id="singlePlayerButton" maxWidth="Infinity" onAction="#onSinglePlayerClicked" prefHeight="44.0" style="-fx-background-color: rgba(59,79,216,0.90); -fx-text-fill: #ffffff; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 2; -fx-border-color: #9ab0ff; -fx-border-width: 2; -fx-border-radius: 2; -fx-cursor: hand;" text="&gt; SINGLE PLAYER" />
+
+            <Button fx:id="multiplayerButton" maxWidth="Infinity" onAction="#onMultiplayerClicked" prefHeight="44.0" style="-fx-background-color: rgba(38,44,82,0.88); -fx-text-fill: #dce3ff; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 2; -fx-border-color: #5563a8; -fx-border-width: 2; -fx-border-radius: 2; -fx-cursor: hand;" text="&gt; MULTIPLAYER" />
+
+            <Button fx:id="settingsButton" maxWidth="Infinity" onAction="#onSettingsClicked" prefHeight="42.0" style="-fx-background-color: rgba(28,32,59,0.88); -fx-text-fill: #c6d0f5; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 2; -fx-border-color: #434c80; -fx-border-width: 2; -fx-border-radius: 2; -fx-cursor: hand;" text="&gt; SETTINGS" />
+
+            <Button fx:id="leaderboardButton" maxWidth="Infinity" onAction="#onLeaderboardClicked" prefHeight="42.0" style="-fx-background-color: rgba(28,32,59,0.88); -fx-text-fill: #c6d0f5; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 2; -fx-border-color: #434c80; -fx-border-width: 2; -fx-border-radius: 2; -fx-cursor: hand;" text="&gt; LEADERBOARD" />
+
+            <Button fx:id="rulesButton" maxWidth="Infinity" onAction="#onRulesClicked" prefHeight="42.0" style="-fx-background-color: rgba(28,32,59,0.88); -fx-text-fill: #c6d0f5; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 2; -fx-border-color: #434c80; -fx-border-width: 2; -fx-border-radius: 2; -fx-cursor: hand;" text="&gt; RULES" />
+
+            <Button fx:id="exitButton" maxWidth="Infinity" onAction="#onExitClicked" prefHeight="42.0" style="-fx-background-color: rgba(59,28,42,0.88); -fx-text-fill: #ffb3c1; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 2; -fx-border-color: #9e4763; -fx-border-width: 2; -fx-border-radius: 2; -fx-cursor: hand;" text="&gt; EXIT" />
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox alignment="CENTER" spacing="4.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="22.0" left="20.0" right="20.0" top="8.0" />
+            </padding>
+            <Label fx:id="statusHintLabel" style="-fx-text-fill: #8896c8; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 11px;" text="LOCAL CO-OP: P1 [WASD + SPACE] | P2 [ARROWS + ENTER] (NO FRIENDLY FIRE)" />
+        </VBox>
+    </bottom>
+
+</BorderPane>

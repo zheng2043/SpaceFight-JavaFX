@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- After every boss: pick 1 of 3 skills. Picking an owned skill upgrades it.
+     If all slots are full and the skill is new, the player must click a slot and press CONFIRM. -->
+<StackPane prefHeight="640.0" prefWidth="960.0" styleClass="sfx-overlay"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ui.SkillPickController">
+    <children>
+        <VBox alignment="CENTER" maxHeight="-Infinity" spacing="18.0">
+            <children>
+                <Label fx:id="titleLabel" styleClass="sfx-title" text="CHOOSE A SKILL" />
+                <Label fx:id="subtitleLabel" styleClass="sfx-subtitle" text="Boss defeated! Your ship grows stronger." />
+
+                <!-- Step 1: the three skill cards -->
+                <HBox fx:id="cardsBox" alignment="CENTER" spacing="18.0">
+                    <children>
+                        <Button fx:id="card0" onAction="#onPick0" prefHeight="210.0" prefWidth="250.0" styleClass="sfx-card" wrapText="true" />
+                        <Button fx:id="card1" onAction="#onPick1" prefHeight="210.0" prefWidth="250.0" styleClass="sfx-card" wrapText="true" />
+                        <Button fx:id="card2" onAction="#onPick2" prefHeight="210.0" prefWidth="250.0" styleClass="sfx-card" wrapText="true" />
+                    </children>
+                </HBox>
+
+                <!-- Skip: keep the skills as they are (when maxed and you don't want to swap) -->
+                <Button fx:id="skipBtn" onAction="#onSkip" prefHeight="38.0" prefWidth="260.0" styleClass="sfx-button" text="SKIP - KEEP MY SKILLS" />
+
+                <!-- Step 2: choose which slot to replace (hidden until needed) -->
+                <VBox fx:id="replacePanel" alignment="CENTER" managed="false" spacing="14.0" visible="false">
+                    <children>
+                        <Label fx:id="replaceTitle" styleClass="sfx-subtitle" text="" wrapText="true" />
+
+                        <!-- Confirm bar pops up ABOVE the slots -->
+                        <HBox fx:id="confirmBox" alignment="CENTER" managed="false" spacing="14.0" styleClass="sfx-panel" visible="false">
+                            <children>
+                                <Label fx:id="confirmLabel" maxWidth="520.0" styleClass="sfx-value" text="" wrapText="true" />
+                                <Button onAction="#onConfirm" prefHeight="38.0" prefWidth="130.0" styleClass="sfx-button" text="CONFIRM" />
+                                <Button onAction="#onCancelConfirm" prefHeight="38.0" prefWidth="110.0" styleClass="sfx-button, sfx-button-danger" text="CANCEL" />
+                            </children>
+                        </HBox>
+
+                        <HBox alignment="CENTER" spacing="16.0">
+                            <children>
+                                <Button fx:id="slotBtn0" onAction="#onSlot0" prefHeight="72.0" prefWidth="250.0" styleClass="sfx-card" wrapText="true" />
+                                <Button fx:id="slotBtn1" onAction="#onSlot1" prefHeight="72.0" prefWidth="250.0" styleClass="sfx-card" wrapText="true" />
+                                <Button fx:id="slotBtn2" onAction="#onSlot2" prefHeight="72.0" prefWidth="250.0" styleClass="sfx-card" wrapText="true" />
+                            </children>
+                        </HBox>
+                        <Button onAction="#onBackToCards" prefHeight="36.0" prefWidth="180.0" styleClass="sfx-button" text="BACK TO SKILLS" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+</StackPane>

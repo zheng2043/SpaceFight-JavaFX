@@ -1,0 +1,13 @@
+# Eclipse / build output
+bin/
+out/
+*.class
+.metadata/
+.settings/
+# music and sound effects: copyrighted, do not publish
+assets/music/
+assets/sfx/
+# local saves
+.spacefx/
+*.log
+.DS_Store

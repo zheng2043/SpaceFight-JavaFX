@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Settings: volume, mute, effect intensity, screen shake and a key reference. -->
+<StackPane prefHeight="640.0" prefWidth="960.0" styleClass="sfx-overlay"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ui.SettingsController">
+    <children>
+        <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="560.0" spacing="14.0" styleClass="sfx-panel">
+            <children>
+                <Label styleClass="sfx-title" text="SETTINGS" />
+
+                <GridPane hgap="14.0" vgap="12.0">
+                    <columnConstraints>
+                        <javafx.scene.layout.ColumnConstraints minWidth="150.0" prefWidth="150.0" />
+                        <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" />
+                        <javafx.scene.layout.ColumnConstraints minWidth="44.0" prefWidth="44.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label styleClass="sfx-label" text="MASTER VOLUME" GridPane.rowIndex="0" />
+                        <Slider fx:id="masterSlider" max="100.0" value="80.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label fx:id="masterValue" styleClass="sfx-value" text="80" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+
+                        <Label styleClass="sfx-label" text="BGM VOLUME" GridPane.rowIndex="1" />
+                        <Slider fx:id="bgmSlider" max="100.0" value="70.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label fx:id="bgmValue" styleClass="sfx-value" text="70" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+                        <Label styleClass="sfx-label" text="SFX VOLUME" GridPane.rowIndex="2" />
+                        <Slider fx:id="sfxSlider" max="100.0" value="80.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label fx:id="sfxValue" styleClass="sfx-value" text="80" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+                        <Label styleClass="sfx-label" text="PARTICLE INTENSITY" GridPane.rowIndex="3" />
+                        <Slider fx:id="particleSlider" max="100.0" value="100.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Label fx:id="particleValue" styleClass="sfx-value" text="100" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                    </children>
+                </GridPane>
+
+                <CheckBox fx:id="muteCheck" mnemonicParsing="false" styleClass="sfx-label" text="MUTE ALL SOUND" />
+                <CheckBox fx:id="shakeCheck" mnemonicParsing="false" selected="true" styleClass="sfx-label" text="SCREEN SHAKE" />
+                <CheckBox fx:id="fullscreenCheck" mnemonicParsing="false" styleClass="sfx-label" text="FULLSCREEN (F11 toggles it any time)" />
+
+
+                <Button fx:id="closeBtn" onAction="#onClose" prefHeight="40.0" prefWidth="200.0" styleClass="sfx-button" text="SAVE &amp; CLOSE" />
+            </children>
+        </VBox>
+    </children>
+</StackPane>
