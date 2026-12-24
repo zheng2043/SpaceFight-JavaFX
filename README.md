@@ -1,4 +1,4 @@
-# SpaceFX
+# SpaceFight-JavaFX (SpaceFX)
 
 A 2.5D pixel-style vertical space shooter made with **JavaFX**. Fly one of three ships, alone or with a friend on the same keyboard, fight through waves, beat a boss at the end of every stage and pick a new skill after each one.
 
@@ -130,7 +130,7 @@ assets/          sprites (music and sound effects are not included)
 
 ## License
 
-Copyright (c) 2026 the SpaceFX group. All rights reserved except as stated in [LICENSE](LICENSE):
+Copyright (c) 2026 the SpaceFight-JavaFX group. All rights reserved except as stated in [LICENSE](LICENSE):
 
 - You may read, run and learn from the code and use it as a reference.
 - You may **not** use it, or any part of it, for commercial purposes, and you may not sell it or redistribute it as your own work.
@@ -143,7 +143,7 @@ The game is provided "as is", without warranty of any kind.
 
 ## 中文说明
 
-**[English](#spacefx) | 中文**
+**[English](#spacefight-javafx-spacefx) | 中文**
 
 > **这是我们的小组作业。** SpaceFX 由一个学生小组为 Java / JavaFX（面向对象）课程制作。代码公开仅供**参考和学习**，**禁止商业使用**，详见[许可证](#许可证)。
 >
@@ -268,7 +268,7 @@ assets/          精灵图（不含音乐和音效）
 
 ### 许可证
 
-版权所有 (c) 2026 SpaceFX 小组。除 [LICENSE](LICENSE) 中声明的内容外，保留所有权利：
+版权所有 (c) 2026 SpaceFight-JavaFX 小组。除 [LICENSE](LICENSE) 中声明的内容外，保留所有权利：
 
 - 你可以阅读、运行、学习这些代码，并把它们作为参考。
 - 你**不可以**将它或其中任何部分用于商业目的，也不可以出售，或当作自己的作品再分发。
